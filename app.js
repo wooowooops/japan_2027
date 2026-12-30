@@ -21,18 +21,12 @@ const LEGS={
    ['bus',[[129.914,32.917],[130.035,32.85],[129.87,32.76],[130.0,33.05],[129.89,33.19],[129.88,33.27],[129.87,33.53],[130.02,33.43],[130.36,33.58],[130.75,33.85],[130.999,33.87]]],
    ['ship',FERRY],
    ['bus',[[135.265,34.688],[135.53,34.685],[135.81,34.89],[135.76,35.01],[136.27,35.35],[136.1,35.7],[136.2,36.08],[136.65,36.56],[137.2,36.3],[137.95,36.2],[138.6,35.7],[139.3,35.68],[139.75,35.69],[139.95,36.4],[140.4,37.3],[140.5,37.9],[141.1,38.75],[140.88,38.26]]],
-   ['plane',[[140.917,38.14],[136.5,40.2],[130.5,39.6],[126.43,37.47]]]],
-12:[['plane',[[128.6,34.1],[129.35,33.35],[129.914,32.917]]],['bus',[[129.914,32.917],[129.985,32.90],[130.035,32.85],[129.95,32.80],[129.8634,32.7765],[129.863,32.7733],[129.8712,32.754],[129.869,32.7335],[129.8555,32.76]]]],
-13:[['ship',[[129.862,32.742],[129.80,32.70],[129.7386,32.6278]]],['bus',[[129.8731,32.7437],[129.95,32.84],[129.955,32.95],[130.01,33.08],[129.95,33.16],[129.885,33.184],[129.8958,33.1862],[129.9095,33.1945],[129.925,33.215],[129.912,33.235],[129.879,33.27],[129.886,33.264]]]],
-14:[['bus',[[129.886,33.264],[129.86,33.40],[129.8697,33.5306],[129.94,33.49],[129.9685,33.45],[130.0222,33.4247],[130.2,33.51],[130.3565,33.5815],[130.6,33.76],[130.86,33.86],[130.999,33.87]]],['ship',[[130.999,33.87],[131.15,33.96],[131.35,33.93],[131.7,33.8]]]],
-15:[['ship',[[134.9,34.55],[135.08,34.60],[135.265,34.688]]],['bus',[[135.265,34.688],[135.40,34.71],[135.53,34.6845],[135.66,34.79],[135.8077,34.8893],[135.822,34.88],[135.785,34.93],[135.758,34.9885]]]],
-16:[['bus',[[135.758,34.9885],[135.7067,35.014],[135.6778,35.0128],[135.72,35.026],[135.7608,35.0297],[135.785,35.0372],[135.7982,35.0268],[135.785,34.9949],[135.7752,35.0037],[135.758,34.9885]]]],
-17:[['bus',[[135.758,34.9885],[135.95,35.01],[136.15,35.17],[136.27,35.36],[136.1,35.67],[136.2,36.08],[136.45,36.36],[136.6594,36.566],[136.662,36.529],[136.647,36.579],[136.669,36.5725]]]],
-18:[['bus',[[136.648,36.56],[136.6626,36.5621],[136.92,36.5],[137.25,36.28],[137.65,36.2],[137.97,36.22],[138.3,35.95],[138.6,35.68],[139.2,35.66],[139.7193,35.7293]]]],
-19:[['bus',[[139.7193,35.7293],[139.7165,35.7262],[139.704,35.7303],[139.7205,35.6937],[139.7545,35.676],[139.72,35.59],[139.6869,35.5029],[139.643,35.449],[139.69,35.6],[139.7193,35.7293]]]],
-20:[['bus',[[139.7193,35.7293],[139.7738,35.7128],[139.7758,35.7154],[139.7727,35.7172],[139.80,35.715],[139.824,35.7232]]]],
-21:[['bus',[[140.1,35.75],[140.15,36.2],[140.55,37.0],[140.5,37.8],[140.85,38.35],[141.117,38.772],[141.12,38.55],[141.0596,38.3722],[141.2,38.42],[141.288,38.45],[141.1,38.33],[140.88,38.26]]]],
-22:[['bus',[[140.88,38.26],[140.917,38.1397]]],['plane',[[140.917,38.1397],[136.5,40.2],[130.5,39.6],[126.4336,37.4692]]]]};
+   ['plane',[[140.917,38.14],[136.5,40.2],[130.5,39.6],[126.43,37.47]]]]};
+// 가까이 몰린 곳이 잘 보이게 확대해서 맞출 장소. 나머지는 지도 가장자리에 세운다
+const FOCUS={12:['평화공원','희생자 추도비','평화자료관','글로버 가든','루크플라자호텔'],13:['이삼평 묘소','도산신사','석장신사','오카와치야마','상생교','이마리그랜드호텔'],
+ 17:['가나자와성','윤봉길 의사 암장지','아나크라운플라자','히가시차야가이'],19:['후세 다쓰지 묘소','릿쿄대학','이치가야 형무소터','히비야공원','선샤인시티프린스호텔']};
+const EDGE={12:{in:['plane',-150,-75]},14:{out:['ship',170,-40]},15:{in:['ship',-150,70]},21:{in:['bus',-60,190]}}; // 화면 밖에서 들어오거나 나가는 길
+const MODE={22:['plane']};
 const FIT={0:[126.3,31.1,141.2,40.3],22:[126.3,35.0,141.2,40.3]}; // 나머지 날은 장소에 맞춤
 const RIVER=[['가모강',[[135.745,35.25],[135.752,35.12],[135.7535,35.075],[135.7615,35.05],[135.7715,35.03],[135.7712,35.009],[135.7718,35.0037],[135.768,34.996],[135.7672,34.9893],[135.7625,34.97],[135.748,34.95],[135.738,34.935]]],
  ['가쓰라강',[[135.5,35.03],[135.58,35.02],[135.655,35.03],[135.6778,35.0125],[135.687,35.0],[135.71,34.981],[135.72,34.955],[135.738,34.935],[135.69,34.885]]],
@@ -68,44 +62,70 @@ function draw(){const h=cam.w*H/W;land.setAttribute('viewBox',`${cam.x-cam.w/2} 
 function placeDeco(k){[...deco.children].forEach((e,i)=>{const[,o,a,m]=DECO[i],[x,y]=px([o,a]);const on=(k===0||k===22?m==='all':m==='day')&&x>20&&x<W-20&&y>20&&y<H-20;
   e.style.opacity=on?1:0;e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`})}
 const pinsOf=k=>k===0?CITY.map(c=>({n:c.n,t:c.t,i:c.i,p:c.p,go:'#d'+c.go})):
-  dayOf(k).s.map((s,j)=>({n:s.s||s.n,i:s.i,p:s.p,calm:s.calm,no:j,go:s.r||s.b2?`#p${k}-${j}`:''})).filter(q=>q.p&&q.i!=='bus');
+  merged(dayOf(k).s.map((s,j)=>({n:s.s||s.n,i:s.i,p:s.p,calm:s.calm,alt:s.alt,no:j,go:s.r||s.b2?`#p${k}-${j}`:''})).filter(q=>q.p&&q.i!=='bus')).map((c=>q=>({...q,k:q.alt?c:++c}))(0));
 function merged(list){ // 같은 자리에 두 번 가는 곳(호텔 등)은 핀 하나로
   const out=[];for(const q of list){const m=out.find(o=>Math.abs(o.p[0]-q.p[0])<1e-4&&Math.abs(o.p[1]-q.p[1])<1e-4);if(!m)out.push(q)}return out}
-function fit(k){size();const top=k?56:52,side=k?58:34,bot=k?92:44;let b=FIT[k];
-  if(!b){const p=pinsOf(k).map(q=>q.p);b=[Math.min(...p.map(q=>q[0])),Math.min(...p.map(q=>q[1])),Math.max(...p.map(q=>q[0])),Math.max(...p.map(q=>q[1]))]}
-  const x0=X(b[0]),x1=X(b[2]),y0=Y(b[3]),y1=Y(b[1]),w=Math.max(x1-x0,60),h=Math.max(y1-y0,40);
+function fit(k){size();const top=k?66:52,side=k?66:34,bot=k?112:44;let b=FIT[k];
+  if(!b){const p=pinsOf(k).filter(q=>!FOCUS[k]||FOCUS[k].includes(q.n)).map(q=>q.p);b=[Math.min(...p.map(q=>q[0])),Math.min(...p.map(q=>q[1])),Math.max(...p.map(q=>q[0])),Math.max(...p.map(q=>q[1]))]}
+  const x0=X(b[0]),x1=X(b[2]),y0=Y(b[3]),y1=Y(b[1]),w=Math.max(x1-x0,30),h=Math.max(y1-y0,30);
   const s=Math.min((W-2*side)/w,(H-top-bot)/h);return{w:W/s,x:(x0+x1)/2,y:(y0+y1)/2+((bot-top)/2)/s}}
-function spread(els,block){ // 핀이 겹치지 않게 살짝 밀어 주기
-  const B=els.map(e=>{const r=e.box;return{x:e.a[0],y:e.a[1]-34,w:r.w+6,u:28,d:r.h-24+3,a:e.a}});
-  const clamp=b=>{b.x=Math.max(b.w/2+3,Math.min(W-b.w/2-3,b.x));b.y=Math.max(b.u+4,Math.min(H-b.d-14,b.y))};
-  const apart=(p,q,f)=>{const ox=(p.w+q.w)/2-Math.abs(p.x-q.x),t=Math.max(p.y-p.u,q.y-q.u),l=Math.min(p.y+p.d,q.y+q.d),oy=l-t;if(ox<=0||oy<=0)return;
-    if(ox<oy){const s=(p.x<q.x||(p.x===q.x&&p.a[0]<q.a[0]))?-1:1;p.x+=s*ox*f;q.x-=s*ox*(q.fix?0:f);if(q.fix)p.x+=s*ox*f}
-    else{const s=(p.y<q.y||(p.y===q.y&&p.a[1]<q.a[1]))?-1:1;p.y+=s*oy*f;q.y-=s*oy*(q.fix?0:f);if(q.fix)p.y+=s*oy*f}};
-  for(let n=0;n<420;n++){const pull=n<300?.03:0;for(const b of B){b.x+=(b.a[0]-b.x)*pull;b.y+=(b.a[1]-34-b.y)*pull}
-    for(let i=0;i<B.length;i++){for(let j=i+1;j<B.length;j++)apart(B[i],B[j],.5);for(const f of block)apart(B[i],f,.5);clamp(B[i])}}
-  return B}
+const UP=32; // 핀 동그라미 가운데에서 위쪽 끝까지
+function spread(els,block,lift){ // 화살표가 들어갈 틈을 넉넉히 두고, 안 되면 조금씩 좁힌다
+  let r;for(const g of lift?[[10,7]]:[[52,40],[40,30],[30,22],[20,14],[10,7]]){r=place(els,block,lift,g);if(r.ok)break}return r.B}
+function place(els,block,lift,gap){ // 핀이 겹치지 않게 밀어 주기. 여러 번 해 보고 가장 덜 겹치고 덜 움직인 것을 고른다
+  const mk=()=>els.map(e=>({a:[Math.max(e.box.w/2+6,Math.min(W-e.box.w/2-6,e.a[0])),Math.max(UP+8,Math.min(H-e.box.h+4,e.a[1]))-lift],w:e.box.w+gap[0],u:UP+gap[1]-7,d:e.box.h-24+7,m:gap[0]/2}));
+  const lim=b=>{const h=b.w/2-b.m+5;b.x=Math.max(h+4,Math.min(W-h-4,b.x));b.y=Math.max(UP+5,Math.min(H-b.d-14,b.y))};
+  const over=(p,q)=>{const ox=(p.w+q.w)/2-Math.abs(p.x-q.x),oy=Math.min(p.y+p.d,q.y+q.d)-Math.max(p.y-p.u,q.y-q.u);return ox>0&&oy>0?[ox,oy]:null};
+  const push=(p,q)=>{const o=over(p,q);if(!o)return;const pc=p.y+(p.d-p.u)/2,qc=q.y+(q.d-q.u)/2;if(o[0]*p.g<o[1]){const s=p.x<q.x?-1:1;if(q.fix)p.x+=s*o[0];else{p.x+=s*o[0]/2;q.x-=s*o[0]/2}}else{const s=pc<qc?-1:1;if(q.fix)p.y+=s*o[1];else{p.y+=s*o[1]/2;q.y-=s*o[1]/2}}};
+  let best=null,bs=1e18,bad=1,seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let t=0;t<60;t++){const B=mk(),g=[1,.6,1.6,.35][t%4],j=t<4?1:18+t;for(const b of B){b.g=g;b.x=b.a[0]+(rnd()-.5)*j;b.y=b.a[1]+(rnd()-.5)*j}
+    for(let n=0;n<260;n++){const pull=n<170?.035:0;for(let i=0;i<B.length;i++){const b=B[i];b.x+=(b.a[0]-b.x)*pull;b.y+=(b.a[1]-b.y)*pull;for(let k=i+1;k<B.length;k++)push(b,B[k]);for(const f of block)push(b,f);lim(b)}}
+    let s=0,o1=0;B.forEach((b,i)=>{s+=Math.pow(Math.hypot(b.x-b.a[0],b.y-b.a[1]),1.5);for(let k=i+1;k<B.length;k++){const o=over(b,B[k]);if(o&&o[0]>1.5&&o[1]>1.5){o1++;s+=3e4+o[0]*o[1]*40}}for(const f of block){const o=over(b,f);if(o&&o[0]>1.5&&o[1]>1.5){o1++;s+=1e4+o[0]*o[1]*10}}});
+    for(let i=0;i<B.length;i++)for(let k=i+1;k<B.length;k++){const ax=els[i].a[0]-els[k].a[0],ay=els[i].a[1]-els[k].a[1],bx=B[i].x-B[k].x,by=B[i].y-B[k].y;if(Math.abs(ay)>=Math.abs(ax)?(Math.abs(ay)>5&&ay*by<0):(Math.abs(ax)>5&&ax*bx<0))s+=900} // 동서남북이 뒤집히지 않게
+    if(!lift)for(let i=0;i<B.length-1;i++)for(let k=i+2;k<B.length-1;k++){const c=[B[i],B[i+1],B[k],B[k+1]].map(b=>[b.x,b.y]);if(cross(...c))s+=700}
+    if(s<bs){bs=s;best=B;bad=o1}}
+  for(const b of best){b.w-=gap[0]-10;b.u=UP}
+  return{B:best,ok:!bad}}
+const cross=(a,b,c,d)=>{const o=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0};
+function arrows(k,P,block){ // 핀에서 다음 핀으로 가는 휘어진 화살표. 다른 핀을 되도록 피해서 간다
+  const inside=(b,x,y,m=0)=>Math.abs(x-b.x)<b.w/2-5+m&&y>b.y-b.u-m&&y<b.y+b.d-5+m, circ=(b,x,y)=>Math.hypot(x-b.x,y-b.y)<33||(Math.abs(x-b.x)<b.w/2-2&&y>b.y+18&&y<b.y+b.d);
+  const seg=[],done=[];const pair=[];pins.forEach((q,i)=>{if(q.alt)return;let n=pins.findIndex((r,j)=>j>i&&!r.alt);if(n>0){pair.push([i,n]);for(let j=i+1;j<n;j++)pair.push([j,n])}});
+  const e=EDGE[k]||{},ghost=(b,o)=>({x:b.x+o[1],y:b.y+o[2],w:0,u:0,d:0,g:1});const L=pair.map(([i,n],x)=>[P[i],P[n],(MODE[k]||[])[x]||(k===13&&pins[i].i==='island'?'ship':'bus'),i,n]);
+  if(e.in)L.unshift([ghost(P[0],e.in),P[0],e.in[0],-1,0]);if(e.out)L.push([P[P.length-1],ghost(P[P.length-1],e.out),e.out[0],P.length-1,-1]);
+  for(const[A,B,m,i,n]of L){const dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy)||1;let bc=1e9,bp=null;
+    for(const f of[.14,-.14,.28,-.28,.45,-.45,.65,-.65,.9,-.9,1.2,-1.2]){const c=[A.x+dx/2-dy*f,A.y+dy/2+dx*f],pt=[];for(let u=0;u<=40;u++){const t=u/40,v=1-t;pt.push([v*v*A.x+2*v*t*c[0]+t*t*B.x,v*v*A.y+2*v*t*c[1]+t*t*B.y])}
+      let s=Math.abs(f)*len*.10+Math.abs(f)*14;for(const q of P)if(q!==A&&q!==B)for(const p of pt)if(inside(q,p[0],p[1],5))s+=16;
+      if(i>=0&&n>=0)for(const p of pt){if(p[0]<8||p[0]>W-8||p[1]<8||p[1]>H-18)s+=14;for(const f of block)if(Math.abs(p[0]-f.x)<f.w/2&&Math.abs(p[1]-f.y)<f.u)s+=14}for(const d of done)for(let a=2;a<38;a+=3)for(let b=2;b<38;b+=3)if(cross(pt[a],pt[a+3]||pt[40],d[b],d[b+3]||d[40]))s+=60;
+      if(s<bc){bc=s;bp={c,pt}}}
+    done.push(bp.pt);const fine=[];for(let u=0;u<=160;u++){const t=u/160,v=1-t;fine.push([v*v*A.x+2*v*t*bp.c[0]+t*t*B.x,v*v*A.y+2*v*t*bp.c[1]+t*t*B.y])}
+    let s0=0,s1=160;if(i>=0)while(s0<150&&circ(A,...fine[s0]))s0++;if(n>=0)while(s1>s0+6&&circ(B,...fine[s1]))s1--;s1=Math.max(s0+4,s1-1);
+    const vis=fine.slice(s0,s1+1),z=vis[vis.length-1],y=vis[Math.max(0,vis.length-7)],ang=Math.atan2(z[1]-y[1],z[0]-y[0])*180/Math.PI;
+    seg.push({m,i,n,pt:bp.pt,d:`M${A.x.toFixed(1)} ${A.y.toFixed(1)}Q${bp.c.map(v=>v.toFixed(1)).join(' ')} ${B.x.toFixed(1)} ${B.y.toFixed(1)}`,v:'M'+vis.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L'),tip:n>=0?[z[0],z[1],ang]:null})}
+  return seg}
 let pins=[],legs=[],raf=0;
 function layout(k){ // 핀과 길을 화면 좌표로
   size();draw();placeDeco(k);
-  over.innerHTML='';pins=merged(pinsOf(k)).map((q,i)=>{const e=el('div','pin wait'+(q.calm?' calm':''));
-    e.innerHTML=`<${q.go?'button':'span'}><span class="c">${svgIcon(q.i)}${k?`<i>${i+1}</i>`:''}</span><span class="l">${esc(q.n)}${q.t?`<small>${esc(q.t)}</small>`:''}</span></${q.go?'button':'span'}>`;
+  over.innerHTML='';pins=pinsOf(k).map((q,i)=>{const e=el('div','pin wait'+(q.calm?' calm':''));
+    e.innerHTML=`<${q.go?'button':'span'}><span class="c">${svgIcon(q.i)}${k?`<i>${q.k}</i>`:''}</span><span class="l">${esc(q.n)}${q.t?`<small>${esc(q.t)}</small>`:''}</span></${q.go?'button':'span'}>`;
     if(q.go){e.firstChild.onclick=()=>go(q.go);e.firstChild.setAttribute('aria-label',q.n+(k?' 이야기 보기':' 가는 날 보기'))}
     over.append(e);const r=e.firstChild.getBoundingClientRect();return{...q,e,a:px(q.p),box:{w:r.width,h:r.height}}});
   const block=[];const m=map.getBoundingClientRect();for(const b of [$('#dday'),$('#mapbtn')])if(!b.hidden){const r=b.getBoundingClientRect();block.push({x:r.left-m.left+r.width/2,y:r.top-m.top+r.height/2,w:r.width+8,u:r.height/2+4,d:r.height/2+4,fix:1,a:[0,0]})}
-  const pos=spread(pins,block);
+  const pos=spread(pins,block,k?0:34);
   [...deco.children].forEach(e=>{if(!e.firstChild.classList?.contains('t')||e.style.opacity!=='1')return;const r=e.getBoundingClientRect(),x=r.left-m.left+r.width/2,y=r.top-m.top+r.height/2;if(pos.some(b=>Math.abs(b.x-x)<(b.w+r.width)/2&&y+r.height/2>b.y-b.u&&y-r.height/2<b.y+b.d)||block.some(b=>Math.abs(b.x-x)<(b.w+r.width)/2&&Math.abs(b.y-y)<b.u+r.height/2))e.style.opacity=0});
-  let svg='<defs>';legs=LEGS[k].map(([m,p])=>({m,d:smooth(p.map(px))}));
-  legs.forEach((l,i)=>svg+=`<mask id="mk${i}" maskUnits="userSpaceOnUse" x="-900" y="-900" width="4000" height="4000"><path class="mk" d="${l.d}" fill="none" stroke="#fff" stroke-width="16"/></mask>`);
-  svg+='</defs>'+legs.map((l,i)=>`<g mask="url(#mk${i})"><path d="${l.d}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="${l.d}" fill="none" stroke="${l.m==='bus'?'#f0506e':l.m==='ship'?'#2f73b8':'#e59a1c'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${l.m==='bus'?'9 8':'1 9'}"/></g>`).join('')
-  +pins.map((q,i)=>`<g class="st"${''} style="opacity:0;transition:opacity .25s"><path d="M${q.a[0]} ${q.a[1]}L${pos[i].x} ${pos[i].y+(pos[i].y<q.a[1]?20:-20)}" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M${q.a[0]} ${q.a[1]}L${pos[i].x} ${pos[i].y+(pos[i].y<q.a[1]?20:-20)}" stroke="${q.calm?'#8fa3b8':'#f0506e'}" stroke-width="3" stroke-linecap="round"/><circle cx="${q.a[0]}" cy="${q.a[1]}" r="6" fill="${q.calm?'#8fa3b8':'#f0506e'}" stroke="#fff" stroke-width="2.500"/></g>`).join('');
-  route.innerHTML=svg;const mk=[...route.querySelectorAll('.mk')],st=[...route.querySelectorAll('.st')];
-  legs.forEach((l,i)=>{l.p=mk[i];l.L=l.p.getTotalLength();l.p.style.strokeDasharray=`${l.L} ${l.L+40}`});
-  pins.forEach((q,i)=>{q.st=st[i];q.e.style.transform=`translate(${pos[i].x.toFixed(1)}px,${pos[i].y.toFixed(1)}px)`;
-    let best=1e9,acc=0;const T=legs.reduce((s,l)=>s+l.L,0);for(const l of legs){for(let d=0;d<=l.L;d+=Math.max(3,l.L/160)){const p=l.p.getPointAtLength(d),D=Math.hypot(p.x-q.a[0],p.y-q.a[1]);if(D<best-1.5){best=D;q.f=(acc+d)/T}}acc+=l.L}
-    if(k){q.f=Math.max(q.f,i?pins[i-1].f+.02:0)}})}
-function show(q){if(!q.e.classList.contains('wait'))return;q.e.classList.remove('wait');q.e.classList.add('pop');q.st.style.opacity=1}
+  const COL={bus:'#e8416a',ship:'#2f73b8',plane:'#d98a10'};legs=k?arrows(k,pos,block):LEGS[0].map(([m,p])=>{const d=smooth(p.map(px));return{m,d,v:d}});
+  if(k)[...deco.children].forEach(e=>{if(!e.firstChild.classList?.contains('t')||e.style.opacity!=='1')return;const r=e.getBoundingClientRect(),x=r.left-m.left,y=r.top-m.top;if(legs.some(l=>l.pt.some(p=>p[0]>x-6&&p[0]<x+r.width+6&&p[1]>y-6&&p[1]<y+r.height+6)))e.style.opacity=0});
+  let svg='<defs>'+legs.map((l,i)=>`<mask id="mk${i}" maskUnits="userSpaceOnUse" x="-900" y="-900" width="4000" height="4000"><path class="mk" d="${l.d}" fill="none" stroke="#fff" stroke-width="18"/></mask>`).join('')+'</defs>';
+  svg+=legs.map((l,i)=>`<g mask="url(#mk${i})"><path d="${l.v}" fill="none" stroke="#fff" stroke-width="${k?10:8}" stroke-linecap="round" stroke-linejoin="round"/><path d="${l.v}" fill="none" stroke="${COL[l.m]}" stroke-width="${k?5:4}" stroke-linecap="round" stroke-dasharray="${l.m==='bus'?(k?'':'9 8'):'1 9'}"/></g>`).join('');
+  if(k)svg+=legs.map(l=>`<g class="tip" style="opacity:0;transition:opacity .2s">${l.tip?`<path d="M4 0L-15 -11L-10 0L-15 11Z" transform="translate(${l.tip[0].toFixed(1)} ${l.tip[1].toFixed(1)}) rotate(${l.tip[2].toFixed(1)})" fill="${COL[l.m]}" stroke="#fff" stroke-width="3.500" stroke-linejoin="round" paint-order="stroke"/>`:''}</g>`).join('');
+  else svg+=pins.map((q,i)=>{const d=`M${q.a[0]} ${q.a[1]}L${pos[i].x} ${pos[i].y+(pos[i].y<q.a[1]?20:-20)}`;return`<g class="st" style="opacity:0;transition:opacity .25s"><path d="${d}" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="${d}" stroke="#f0506e" stroke-width="3" stroke-linecap="round"/><circle cx="${q.a[0]}" cy="${q.a[1]}" r="6" fill="#f0506e" stroke="#fff" stroke-width="2.500"/></g>`}).join('');
+  route.innerHTML=svg;const mk=[...route.querySelectorAll('.mk')],st=[...route.querySelectorAll('.st')],tp=[...route.querySelectorAll('.tip')];
+  legs.forEach((l,i)=>{l.p=mk[i];l.L=l.p.getTotalLength();l.g=tp[i];l.p.style.strokeDasharray=`${l.L} ${l.L+40}`});const T=legs.reduce((s,l)=>s+l.L,0);
+  pins.forEach((q,i)=>{q.st=st[i];q.e.style.transform=`translate(${pos[i].x.toFixed(1)}px,${pos[i].y.toFixed(1)}px)`;let acc=0;
+    if(k){q.f=0;for(const l of legs){if(l.i===i){q.f=acc/T;break}acc+=l.L;if(l.n===i){q.f=acc/T;break}}return}
+    let best=1e9;for(const l of legs){for(let d=0;d<=l.L;d+=Math.max(3,l.L/160)){const p=l.p.getPointAtLength(d),D=Math.hypot(p.x-q.a[0],p.y-q.a[1]);if(D<best-1.5){best=D;q.f=(acc+d)/T}}acc+=l.L}})}
+function show(q){if(!q.e.classList.contains('wait'))return;q.e.classList.remove('wait');q.e.classList.add('pop');if(q.st)q.st.style.opacity=1}
 function setCar(m,x,y,flip){if(car.dataset.m!==m){car.dataset.m=m;car.innerHTML=svgIcon(m)}car.hidden=false;car.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scaleX(${flip?-1:1})`}
-function frame(f){const T=legs.reduce((s,l)=>s+l.L,0);let left=f*T;legs.forEach((l,i)=>{const d=Math.max(0,Math.min(l.L,left));l.p.style.strokeDashoffset=l.L-d;
+function frame(f){const T=legs.reduce((s,l)=>s+l.L,0);let left=f*T;legs.forEach((l,i)=>{const d=Math.max(0,Math.min(l.L,left));l.p.style.strokeDashoffset=l.L-d;if(l.g)l.g.style.opacity=left>=l.L-3?1:0;
    if(left>=0&&(left<=l.L||i===legs.length-1)){const a=l.p.getPointAtLength(d),b=l.p.getPointAtLength(Math.min(l.L,d+4)),c=l.p.getPointAtLength(Math.max(0,d-4));setCar(l.m,a.x,a.y,l.m==='plane'&&b.x<c.x)}left-=l.L;if(left<=0&&left>-1e-6)left=-1});
    for(const q of pins)if(f>=q.f-.004)show(q)}
 function cruise(id,ms){const T0=performance.now();const T=legs.reduce((s,l)=>s+l.L,0);const step=t=>{if(id!==job)return;if(reader.hidden&&hello.hidden&&scrollY<H+90){let d=((t-T0)%ms)/ms*T;for(const l of legs){if(d<=l.L){const a=l.p.getPointAtLength(d),c=l.p.getPointAtLength(Math.max(0,d-4));setCar(l.m,a.x,a.y,l.m==='plane'&&a.x<c.x-.5);break}d-=l.L}}requestAnimationFrame(step)};requestAnimationFrame(step)}
@@ -113,13 +133,14 @@ function run(ms){const id=++job;const T0=performance.now();if(calm.matches||docu
   const step=t=>{if(id!==job)return;const u=Math.min(1,(t-T0)/ms),f=u<.5?2*u*u:1-2*(1-u)*(1-u);frame(cur===0?(u*.55+f*.45):f);if(u<1)requestAnimationFrame(step);else{pins.forEach(show);cruise(id,cur===0?30000:16000)}};requestAnimationFrame(step)}
 function visit(k,quick){const id=++job,first=!cam,to=fit(k);cur=k;$('#dday').hidden=k!==0;over.innerHTML='';route.innerHTML='';car.hidden=true;$('#near').style.opacity=0;[...deco.children].forEach(e=>e.style.opacity=0);
   const end=()=>{cam=to;layout(k);$('#near').style.opacity=k&&cam.w<4200?1:0;quick?(frame(1),pins.forEach(show),calm.matches||cruise(job,k?16000:30000)):run(k===0?8200:k===16||k===19?4200:3400)};
+  if(!fontOK){fontJob.then(()=>{if(id===job)end()});cam=to;draw();return}
   if(first||quick||calm.matches||document.hidden)return end();
   const a={...cam},T0=performance.now(),ms=1000;
   const step=t=>{if(id!==job)return;const u=Math.min(1,(t-T0)/ms),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,w=Math.exp(Math.log(a.w)+(Math.log(to.w)-Math.log(a.w))*e);
     const g=Math.abs(a.w-to.w)<1?e:(a.w-w)/(a.w-to.w);cam={w,x:a.x+(to.x-a.x)*g,y:a.y+(to.y-a.y)*g};draw();if(u<1)requestAnimationFrame(step);else end()};requestAnimationFrame(step)}
 $('#replay').onclick=()=>{layout(cur);run(cur===0?8200:3600)};
 let rs;const ro=new ResizeObserver(()=>{const w=map.clientWidth,h=map.clientHeight;if(!cam||(Math.abs(w-W)<2&&Math.abs(h-H)<2))return;clearTimeout(rs);rs=setTimeout(()=>visit(cur,true),160)});ro.observe(map);
-document.fonts?.ready.then(()=>{if(cam&&!calm.matches)return});
+const fontJob=Promise.race([document.fonts?.load?document.fonts.load('16px Jua','나가사키이마리교토도쿄센다이'):0,new Promise(r=>setTimeout(r,2500))]).catch(()=>{});let fontOK=false;fontJob.then(()=>fontOK=true);
 
 /* ───── 날짜 줄과 하루 일정 ───── */
 const daysBox=$('#days>div'),panel=$('#panel');let stamps=store.get('mj-stamps',{});
@@ -139,8 +160,8 @@ function drawHome(){panel.innerHTML=`<button class="ticket" data-go="#d12"><head
 <button class="ticket back" data-go="#d22"><header><span>오는 비행기</span><span>1월 22일 금요일</span></header><div class="leg"><div><b>센다이</b><span>12:45</span></div>${svgIcon('plane')}<div><b>인천</b><span>15:15</span></div></div><div class="tear"><span>아시아나</span><span class="bar"></span></div></button>
 <h2 class="sec">열하루 여행길</h2><ul class="road">${TRIP.map(d=>{const h=firstPhoto(d);return`<li><button data-go="#d${d.d}">${h?`<img src="${IMG(h)}" alt="" loading="lazy">`:`<span class="no">${svgIcon(d.d===22?'home':'bus')}</span>`}<span><small>1월 ${d.d}일 ${WD[d.w]}</small><b>${esc(d.t)}</b></span></button></li>`}).join('')}</ul>
 <h2 class="sec">여행 전에 읽어요</h2><div class="links"><button data-go="#plan">일본 열도 항일 답사를 기획하며<small>이 여행을 만든 이야기</small></button><button data-go="#guide">일정 안내 글<small>어디를 왜 가는지 도시마다 정리한 글</small></button><button data-go="#all">자료집 글 모두 보기<small>1권에 실린 글 27편</small></button></div>`;wire(panel)}
-function drawDay(k){const d=dayOf(k),n=k-11,nx=dayOf(k+1);const seen=merged(pinsOf(k));let c=0;
-  const num=new Map();seen.forEach((q,i)=>num.set(q.no,i+1));
+function drawDay(k){const d=dayOf(k),n=k-11,nx=dayOf(k+1);const seen=pinsOf(k);
+  const num=new Map();seen.forEach(q=>num.set(q.no,q.k));
   panel.innerHTML=`${tripDay()===k?'<div id="now"></div>':''}<div class="hd"><p>1월 ${k}일 ${WD[d.w]} · 여행 ${n}일째</p><h2>${esc(d.t)}</h2></div><ol class="stops">${d.s.map((s,j)=>{const tap=s.r||s.b2;const no=num.get(j);
    const ic=`<span class="ico">${svgIcon(s.i)}${no?`<i>${no}</i>`:''}</span>`,body=`<time>${s.tm}</time><b>${esc(s.n)}</b>${s.x?`<small>${esc(s.x)}</small>`:''}`;
    return`<li style="--i:${j}"${s.calm?' class="calm"':''}>${ic}${tap?`<button class="card" data-go="#p${k}-${j}">${s.h?`<img src="${IMG(s.h)}" alt="" loading="lazy">`:''}<span>${body}<span class="go">이야기 읽기</span></span></button>`:`<div class="plain">${body}</div>`}</li>`}).join('')}</ol>
