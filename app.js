@@ -248,10 +248,9 @@ const HI={ // 날마다 다른 그림, 하늘색, 날리는 것
  21:{i:'pine',t:'마지막 도시, 센다이로 가는 날이에요',f:[SNOW,SNOW,SNOW],sky:'#c4e4ee'},22:{i:'home',t:'열하루 여행을 마치고 집으로 가는 날이에요',f:[HEART,CAM,STAR],sky:'#ffd9df'}};
 const rain=(f,n)=>calm.matches?'':[...Array(n)].map((_,i)=>`<i class="fl" style="left:${(i*37+Math.random()*20)%100}%;width:${18+Math.random()*20}px;animation-duration:${4.500+Math.random()*4}s;animation-delay:${-Math.random()*7}s;--x:${(Math.random()*120-60).toFixed(0)}px;--r:${(Math.random()*540-270).toFixed(0)}deg">${f[i%f.length]}</i>`).join('');
 const burst=(f,n)=>calm.matches?'':[...Array(n)].map((_,i)=>{const a=Math.PI*2*i/n+Math.random()*.4,d=130+Math.random()*300;return`<i class="bu" style="width:${18+Math.random()*24}px;--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d-90).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;animation-delay:${(Math.random()*.25).toFixed(2)}s">${f[i%f.length]}</i>`}).join('');
-const hour=()=>{const h=now().getHours();return h<11?'좋은 아침이에요!':h<17?'즐거운 오후예요!':h<21?'편안한 저녁이에요!':'편안한 밤이에요!'};
 function bye(k){hello.hidden=true;hello.innerHTML='';document.documentElement.style.overflow='';store.set('mj-hi',sim?store.get('mj-hi',0):k);if(location.hash==='#d'+k||at==='d'+k){base='';render('d'+k)}else go('#d'+k)}
 function greet(k){const h=HI[k],d=dayOf(k);hello.hidden=false;document.documentElement.style.overflow='hidden';hello.style.background=k===12?'linear-gradient(#7fcdea,#d8f3fa 70%,#fff)':`linear-gradient(${h.sky},#fff 78%)`;
-  if(k!==12){hello.innerHTML=`${rain(h.f,20)}<div class="hc"><div class="hp">${svgIcon(h.i)}</div><p class="h1">${hour()}</p><h2>여행 ${k-11}일째예요</h2><p class="h3 l">${h.t}</p><button class="big" id="hgo">오늘 일정 보기</button></div>`;$('#hgo').onclick=()=>bye(k);hello.focus({preventScroll:true});return}
+  if(k!==12){hello.innerHTML=`${rain(h.f,20)}<div class="hc"><div class="hp">${svgIcon(h.i)}</div><p class="h1">좋은 아침이에요!</p><h2>여행 ${k-11}일째예요</h2><p class="h3 l">${h.t}</p><button class="big" id="hgo">오늘 일정 보기</button></div>`;$('#hgo').onclick=()=>bye(k);hello.focus({preventScroll:true});return}
   hello.innerHTML=`<div class="cl c1">${CLOUD}</div><div class="cl c2">${CLOUD}</div><div class="cl c3">${CLOUD}</div><div class="hc" id="hc"><h2>드디어<br>떠나는 날이에요!</h2><button class="bp" id="bp" aria-label="탑승권 뜯고 출발하기"><span class="bm"><span class="bh">탑승권</span><span class="bl"><b>인천</b>${svgIcon('plane')}<b>나가사키</b></span><span class="bi"><span>모임<b>05:30</b></span><span>날짜<b>1월 12일</b></span><span>출발<b>08:00</b></span></span></span><span class="bs"><span class="bh">OZ9891</span><span class="bar v"></span></span></button><p class="h3" id="tip">탑승권을 눌러서 뜯어 보세요</p></div>`;
   $('#bp').onclick=()=>{const c=$('#hc');if(c.classList.contains('go'))return;c.classList.add('go');$('#tip').textContent='';hello.insertAdjacentHTML('beforeend',`<div class="fly">${svgIcon('plane')}</div>${burst(HI[12].f,46)}`);
     setTimeout(()=>{c.className='hc in';c.innerHTML=`<div class="hp">${svgIcon('bag')}</div><h2>잘 다녀오세요!</h2><p class="h3">열하루 여행, 지금 출발해요</p><button class="big" id="hgo">첫날 일정 보기</button>`;hello.insertAdjacentHTML('afterbegin',rain(HI[12].f,26));$('#hgo').onclick=()=>bye(12)},calm.matches?0:2300)};hello.focus({preventScroll:true})}
@@ -259,11 +258,14 @@ function chooser(){hello.hidden=false;document.documentElement.style.overflow='h
   hello.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>preview(+b.dataset.t));$('#hx').onclick=()=>{hello.hidden=true;hello.innerHTML='';document.documentElement.style.overflow='';sim=0;dday();base='';render(at||'home')}}
 function preview(k){sim=k;dday();closeReader();greet(k)}
 let taps=[];$('.top h1').onclick=()=>{const t=Date.now();taps=taps.filter(x=>t-x<2500);taps.push(t);if(taps.length>=5){taps=[];chooser()}};
+// 인사가 뜨는 마지막 시각(분). 출발일은 비행기 출발(08:00) 2시간 뒤, 다른 날은 첫 일정 시작 1시간 뒤. 휴대폰 현지 시각 기준
+const until=k=>k===12?600:mins(dayOf(k).s[0].tm)+60;
+const late=k=>{const t=now();return t.getHours()*60+t.getMinutes()>=until(k)};
 let opened=null;
 function start(){dday();const k=tripDay();opened=k;const h=location.hash.slice(1),t=/^try-(1[2-9]|2[0-2])$/.exec(h);
   if(t){render('d'+t[1]);preview(+t[1]);return}
   if(!k){render(h||'home');return}
-  const seen=store.get('mj-hi',0)===k;render(h&&seen&&h!=='home'?h:'d'+k);if(!seen)greet(k)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden||sim)return;dday();if(opened!==null&&tripDay()!==opened)start();else if(base[0]==='d')drawNow(+base.slice(1))});
+  const seen=store.get('mj-hi',0)===k||late(k);render(h&&seen&&h!=='home'?h:'d'+k);if(!seen)greet(k)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden||sim)return;dday();if(!hello.hidden&&opened&&tripDay()===opened&&late(opened)){hello.hidden=true;hello.innerHTML='';document.documentElement.style.overflow='';base='';render('d'+opened)}if(opened!==null&&tripDay()!==opened)start();else if(base[0]==='d')drawNow(+base.slice(1))});
 start();load().catch(()=>{});
 }
