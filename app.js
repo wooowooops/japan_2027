@@ -182,7 +182,7 @@ const wire=r=>r.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.data
 
 /* ───── 글 읽는 화면 ───── */
 let TEXT=null,loading=null;
-const load=()=>loading||=fetch('text.json?v=5').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>TEXT=Object.fromEntries(j.map(c=>[c.id,c]))).catch(e=>{loading=null;throw e});
+const load=()=>loading||=fetch('text.json?v=6').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>TEXT=Object.fromEntries(j.map(c=>[c.id,c]))).catch(e=>{loading=null;throw e});
 const art=$('#reader article'),bar=$('#bar');
 function blocks(bs){return bs.map(b=>{switch(b.k){
  case'i':{const n=b.im.length,wide=n>1&&b.im.every(i=>i[1]>=1400);return`<div class="ph${wide?' wide':n===4?' many four':n>2?' many':''}">${b.im.map(i=>`<button data-img="${i[0]}" aria-label="사진 크게 보기"><img src="${IMG(i[0])}" width="${i[1]}" height="${i[2]}" loading="lazy" alt="자료 사진">${i[3]?`<span>${esc(i[3])}</span>`:''}</button>`).join('')}</div>`}
