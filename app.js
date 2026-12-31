@@ -15,16 +15,17 @@ const CITY=[ // 전체 지도에 세우는 도시
  {n:'교토',t:'15·16일',i:'temple',p:[135.76,35.01],go:16},
  {n:'가나자와',t:'17일',i:'stonelamp',p:[136.65,36.56],go:17},{n:'도쿄',t:'18~20일',i:'tower',p:[139.75,35.69],go:18},
  {n:'센다이',t:'21일',i:'pine',p:[140.88,38.26],go:21}];
-const FERRY=[[130.999,33.87],[131.2,33.97],[131.6,33.8],[132.2,33.86],[132.75,34.02],[133.05,34.15],[133.5,34.23],[133.85,34.38],[134.35,34.46],[134.75,34.52],[135.02,34.61],[135.265,34.688]];
+const FERRY=[[130.999,33.87],[131.2,33.97],[131.6,33.8],[132.2,33.86],[132.75,34.02],[133.05,34.15],[133.5,34.23],[133.85,34.38],[134.35,34.46],[134.75,34.5],[135.02,34.6],[135.22,34.56],[135.39,34.511]];
 const LEGS={
 0:[['plane',[[126.43,37.47],[127.6,34.6],[129.914,32.917]]],
    ['bus',[[129.914,32.917],[130.035,32.85],[129.87,32.76],[130.0,33.05],[129.89,33.19],[129.88,33.27],[129.87,33.53],[130.02,33.43],[130.36,33.58],[130.75,33.85],[130.999,33.87]]],
    ['ship',FERRY],
-   ['bus',[[135.265,34.688],[135.53,34.685],[135.81,34.89],[135.76,35.01],[136.27,35.35],[136.1,35.7],[136.2,36.08],[136.65,36.56],[137.2,36.3],[137.95,36.2],[138.6,35.7],[139.3,35.68],[139.75,35.69],[139.95,36.4],[140.4,37.3],[140.5,37.9],[141.1,38.75],[140.88,38.26]]],
+   ['bus',[[135.39,34.511],[135.53,34.685],[135.81,34.89],[135.76,35.01],[136.27,35.35],[136.1,35.7],[136.2,36.08],[136.65,36.56],[137.2,36.3],[137.95,36.2],[138.6,35.7],[139.3,35.68],[139.75,35.69],[139.95,36.4],[140.4,37.3],[140.5,37.9],[141.1,38.75],[140.88,38.26]]],
    ['plane',[[140.917,38.14],[136.5,40.2],[130.5,39.6],[126.43,37.47]]]]};
 // 가까이 몰린 곳이 잘 보이게 확대해서 맞출 장소. 나머지는 지도 가장자리에 세운다
-const FOCUS={12:['평화공원','희생자 추도비','평화자료관','글로버 가든','루크플라자호텔'],13:['이삼평 묘소','도산신사','석장신사','오카와치야마','상생교','이마리그랜드호텔'],
- 17:['가나자와성','윤봉길 의사 암장지','아나크라운플라자','히가시차야가이'],19:['후세 다쓰지 묘소','릿쿄대학','이치가야 형무소터','히비야공원','선샤인시티프린스호텔']};
+const FOCUS={12:['평화공원','희생자 추도비','글로버 가든','루크플라자호텔'],13:['이삼평 묘소','도잔신사','이시바신사','오카와치야마','상생교','이마리그랜드호텔'],
+ 17:['가나자와성','윤봉길 의사 암장지','아나크라운플라자','모리모토역'],18:['니주바시','사쿠라다몬','히비야공원','이치가야 위령탑'],19:['후세 다쓰지 묘소','릿쿄대학','선샤인시티프린스호텔','순난자 추도비','도젠지','요코하마'],
+ 20:['우에노공원','국립서양미술관','도쿄도미술관']};
 const EDGE={12:{in:['plane',-150,-75]},14:{out:['ship',170,-40]},15:{in:['ship',-150,70]},21:{in:['bus',-60,190]}}; // 화면 밖에서 들어오거나 나가는 길
 const MODE={22:['plane']};
 const FIT={0:[126.3,31.1,141.2,40.3],22:[126.3,35.0,141.2,40.3]}; // 나머지 날은 장소에 맞춤
@@ -62,7 +63,7 @@ function draw(){const h=cam.w*H/W;land.setAttribute('viewBox',`${cam.x-cam.w/2} 
 function placeDeco(k){[...deco.children].forEach((e,i)=>{const[,o,a,m]=DECO[i],[x,y]=px([o,a]);const on=(k===0||k===22?m==='all':m==='day')&&x>20&&x<W-20&&y>20&&y<H-20;
   e.style.opacity=on?1:0;e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`})}
 const pinsOf=k=>k===0?CITY.map(c=>({n:c.n,t:c.t,i:c.i,p:c.p,go:'#d'+c.go})):
-  merged(dayOf(k).s.map((s,j)=>({n:s.s||s.n,i:s.i,p:s.p,calm:s.calm,alt:s.alt,no:j,go:s.r||s.b2?`#p${k}-${j}`:''})).filter(q=>q.p&&q.i!=='bus')).map((c=>q=>({...q,k:q.alt?c:++c}))(0));
+  merged(dayOf(k).s.map((s,j)=>({n:s.s||s.n,i:s.i,p:s.p,calm:s.calm,alt:s.alt,no:j,go:s.r?`#p${k}-${j}`:''})).filter(q=>q.p&&q.i!=='bus')).map((c=>q=>({...q,k:q.alt?c:++c}))(0));
 function merged(list){ // 같은 자리에 두 번 가는 곳(호텔 등)은 핀 하나로
   const out=[];for(const q of list){const m=out.find(o=>Math.abs(o.p[0]-q.p[0])<1e-4&&Math.abs(o.p[1]-q.p[1])<1e-4);if(!m)out.push(q)}return out}
 function fit(k){size();const top=k?66:52,side=k?66:34,bot=k?112:44;let b=FIT[k];
@@ -90,7 +91,7 @@ const cross=(a,b,c,d)=>{const o=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[
 function arrows(k,P,block){ // 핀에서 다음 핀으로 가는 휘어진 화살표. 다른 핀을 되도록 피해서 간다
   const inside=(b,x,y,m=0)=>Math.abs(x-b.x)<b.w/2-5+m&&y>b.y-b.u-m&&y<b.y+b.d-5+m, circ=(b,x,y)=>Math.hypot(x-b.x,y-b.y)<33||(Math.abs(x-b.x)<b.w/2-2&&y>b.y+18&&y<b.y+b.d);
   const seg=[],done=[];const pair=[];pins.forEach((q,i)=>{if(q.alt)return;let n=pins.findIndex((r,j)=>j>i&&!r.alt);if(n>0){pair.push([i,n]);for(let j=i+1;j<n;j++)pair.push([j,n])}});
-  const e=EDGE[k]||{},ghost=(b,o)=>({x:b.x+o[1],y:b.y+o[2],w:0,u:0,d:0,g:1});const L=pair.map(([i,n],x)=>[P[i],P[n],(MODE[k]||[])[x]||(k===13&&pins[i].i==='island'?'ship':'bus'),i,n]);
+  const e=EDGE[k]||{},ghost=(b,o)=>({x:b.x+o[1],y:b.y+o[2],w:0,u:0,d:0,g:1});const L=pair.map(([i,n],x)=>[P[i],P[n],(MODE[k]||[])[x]||'bus',i,n]);
   if(e.in)L.unshift([ghost(P[0],e.in),P[0],e.in[0],-1,0]);if(e.out)L.push([P[P.length-1],ghost(P[P.length-1],e.out),e.out[0],P.length-1,-1]);
   for(const[A,B,m,i,n]of L){const dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy)||1;let bc=1e9,bp=null;
     for(const f of[.14,-.14,.28,-.28,.45,-.45,.65,-.65,.9,-.9,1.2,-1.2]){const c=[A.x+dx/2-dy*f,A.y+dy/2+dx*f],pt=[];for(let u=0;u<=40;u++){const t=u/40,v=1-t;pt.push([v*v*A.x+2*v*t*c[0]+t*t*B.x,v*v*A.y+2*v*t*c[1]+t*t*B.y])}
@@ -155,21 +156,22 @@ function drawDays(k){daysBox.innerHTML=`<button class="day" data-k="0"${k===0?' 
   daysBox.querySelectorAll('button').forEach(b=>b.onclick=()=>{go(b.dataset.k==='0'?'#home':'#d'+b.dataset.k)});
   const a=daysBox.querySelector('[aria-current]');if(a)daysBox.scrollTo({left:a.offsetLeft-daysBox.clientWidth/2+a.offsetWidth/2,behavior:calm.matches?'auto':'smooth'})}
 const IMG=n=>`img/${n}.webp`;
-const firstPhoto=d=>d.d===15?'p125-1':(d.s.find(s=>s.h&&!['p10-0'].includes(s.h))||d.s.find(s=>s.h)||{}).h;
-function drawHome(){panel.innerHTML=`<button class="ticket" data-go="#d12"><header><span>가는 비행기</span><span>1월 12일 화요일</span></header><div class="leg"><div><b>인천</b><span>08:00</span></div>${svgIcon('plane')}<div><b>나가사키</b><span>09:30</span></div></div><div class="tear"><span>대한항공 KE2191<br>인천공항 제2터미널에서 05:30~06:00에 모여요</span><span class="bar"></span></div></button>
+const firstPhoto=d=>d.h?d.h:d.d===15?'p125-1':(d.s.find(s=>s.h&&!['p10-0'].includes(s.h))||d.s.find(s=>s.h)||{}).h;
+function drawHome(){panel.innerHTML=`<button class="ticket" data-go="#d12"><header><span>가는 비행기</span><span>1월 12일 화요일</span></header><div class="leg"><div><b>인천</b><span>08:00</span></div>${svgIcon('plane')}<div><b>나가사키</b><span>09:30</span></div></div><div class="tear"><span>대한항공 KE2191<br>05:50까지 인천공항 제2터미널 3층 H카운터로 모여요</span><span class="bar"></span></div></button>
 <button class="ticket back" data-go="#d22"><header><span>오는 비행기</span><span>1월 22일 금요일</span></header><div class="leg"><div><b>센다이</b><span>12:45</span></div>${svgIcon('plane')}<div><b>인천</b><span>15:15</span></div></div><div class="tear"><span>대한항공 KE2196</span><span class="bar"></span></div></button>
 <h2 class="sec">열하루 여행길</h2><ul class="road">${TRIP.map(d=>{const h=firstPhoto(d);return`<li><button data-go="#d${d.d}">${h?`<img src="${IMG(h)}" alt="" loading="lazy">`:`<span class="no">${svgIcon(d.d===22?'home':'bus')}</span>`}<span><small>1월 ${d.d}일 ${WD[d.w]}</small><b>${esc(d.t)}</b></span></button></li>`}).join('')}</ul>
-<h2 class="sec">여행 전에 읽어요</h2><div class="links"><button data-go="#plan">일본 열도 항일 답사를 기획하며<small>이 여행을 만든 이야기</small></button><button data-go="#guide">일정 안내 글<small>어디를 왜 가는지 도시마다 정리한 글</small></button><button data-go="#all">자료집 글 모두 보기<small>1권에 실린 글 27편</small></button></div>`;wire(panel)}
+<h2 class="sec">여행 전에 챙겨요</h2><div class="links"><button data-go="#x5">답사 준비<small>비짓 재팬 웹, 데이터, 날씨와 옷차림, 환전, 짐</small></button><button data-go="#hotel">호텔과 크루즈 정보<small>주소, 전화번호, 사진</small></button><button data-go="#x3">일본 화폐<small>지폐와 동전 알아보기</small></button></div>
+<h2 class="sec">읽을거리</h2><div class="links"><button data-go="#plan">일본 열도 항일 답사를 기획하며<small>이 여행을 만든 이야기</small></button><button data-go="#guide">일정 안내 글<small>처음 계획을 적은 글이라 지금 일정과 다른 곳이 있어요</small></button><button data-go="#all">자료집 글 모두 보기<small>1권과 2권</small></button></div>`;wire(panel)}
 function drawDay(k){const d=dayOf(k),n=k-11,nx=dayOf(k+1);const seen=pinsOf(k);
-  const num=new Map();seen.forEach(q=>num.set(q.no,q.k));
-  panel.innerHTML=`${tripDay()===k?'<div id="now"></div>':''}<div class="hd"><p>1월 ${k}일 ${WD[d.w]} · 여행 ${n}일째</p><h2>${esc(d.t)}</h2></div><ol class="stops">${d.s.map((s,j)=>{const tap=s.r||s.b2;const no=num.get(j);
+  const num=new Map();d.s.forEach((s,j)=>{const q=s.p&&s.i!=='bus'&&seen.find(q=>Math.abs(q.p[0]-s.p[0])<1e-4&&Math.abs(q.p[1]-s.p[1])<1e-4);if(q)num.set(j,q.k)});
+  panel.innerHTML=`${tripDay()===k?'<div id="now"></div>':''}<div class="hd"><p>1월 ${k}일 ${WD[d.w]} · 여행 ${n}일째</p><h2>${esc(d.t)}</h2></div><ol class="stops">${d.s.map((s,j)=>{const tap=s.r;const no=num.get(j);
    const ic=`<span class="ico">${svgIcon(s.i)}${no?`<i>${no}</i>`:''}</span>`,body=`<time>${s.tm}</time><b>${esc(s.n)}</b>${s.x?`<small>${esc(s.x)}</small>`:''}`;
-   return`<li style="--i:${j}"${s.calm?' class="calm"':''}>${ic}${tap?`<button class="card" data-go="#p${k}-${j}">${s.h?`<img src="${IMG(s.h)}" alt="" loading="lazy">`:''}<span>${body}<span class="go">이야기 읽기</span></span></button>`:`<div class="plain">${body}</div>`}</li>`}).join('')}</ol>
+   return`<li style="--i:${j}"${s.calm?' class="calm"':''}>${ic}${tap?`<button class="card" data-go="#p${k}-${j}">${s.h?`<img src="${IMG(s.h)}" alt="" loading="lazy">`:''}<span>${body}<span class="go">${/^(hotel|air)$/.test(s.r[0][0])?'자세히 보기':'이야기 읽기'}</span></span></button>`:`<div class="plain">${body}</div>`}</li>`}).join('')}</ol>
   <div class="stampbox"><button id="stamp"></button></div>${nx?`<button class="big" data-go="#d${nx.d}">다음 날, 1월 ${nx.d}일 ${esc(nx.c)}</button>`:`<button class="big" data-go="#home">전체 지도 보기</button>`}`;wire(panel);drawStamp(k);drawNow(k)}
 const mins=t=>/^\d\d:\d\d$/.test(t)?+t.slice(0,2)*60+ +t.slice(3):null;
 function drawNow(k){const b=$('#now');panel.querySelectorAll('.stops li.now').forEach(l=>l.classList.remove('now'));if(!b)return;const d=dayOf(k),t=now(),m=t.getHours()*60+t.getMinutes();
-  const T=d.s.map(s=>mins(s.tm));let c=-1,n=-1;if(!d.s.some((s,j)=>T[j]===null&&s.tm!=='밤'))T.forEach((v,j)=>{if(v===null)return;if(v<=m)c=j;else if(n<0)n=j});
-  const row=(l,j)=>{const s=d.s[j],tap=s.r||s.b2;return`<${tap?`button data-go="#p${k}-${j}"`:'div'} class="nw">${svgIcon(s.i)}<span><small>${l} ${s.tm}</small><b>${esc(s.n)}</b></span></${tap?'button':'div'}>`};
+  const T=d.s.map(s=>mins(s.tm));let c=-1,n=-1;T.forEach((v,j)=>{if(v===null)return;if(v<=m)c=j;else if(n<0)n=j});
+  const row=(l,j)=>{const s=d.s[j],tap=s.r;return`<${tap?`button data-go="#p${k}-${j}"`:'div'} class="nw">${svgIcon(s.i)}<span><small>${l} ${s.tm}</small><b>${esc(s.n)}</b></span></${tap?'button':'div'}>`};
   b.innerHTML=`<p class="tag">오늘</p>${c>=0?row('지금',c):''}${n>=0?row('다음',n):''}${c<0&&n<0?`<p class="nt">오늘은 ${esc(d.c)}${k===22?' 돌아가는':'에서 보내는'} 날이에요</p>`:''}`;
   if(c>=0)panel.querySelectorAll('.stops li')[c].classList.add('now');b.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>go(e.dataset.go))}
 setInterval(()=>{if(!document.hidden&&base[0]==='d')drawNow(+base.slice(1))},60000);
@@ -180,11 +182,12 @@ const wire=r=>r.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.data
 
 /* ───── 글 읽는 화면 ───── */
 let TEXT=null,loading=null;
-const load=()=>loading||=fetch('text.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>TEXT=Object.fromEntries(j.map(c=>[c.id,c]))).catch(e=>{loading=null;throw e});
+const load=()=>loading||=fetch('text.json?v=5').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>TEXT=Object.fromEntries(j.map(c=>[c.id,c]))).catch(e=>{loading=null;throw e});
 const art=$('#reader article'),bar=$('#bar');
 function blocks(bs){return bs.map(b=>{switch(b.k){
- case'i':{const n=b.im.length,wide=n>1&&b.im.every(i=>i[1]>=1400);return`<div class="ph${wide?' wide':n>2?' many':''}">${b.im.map(i=>`<button data-img="${i[0]}" aria-label="사진 크게 보기"><img src="${IMG(i[0])}" width="${i[1]}" height="${i[2]}" loading="lazy" alt="자료집 사진">${i[3]?`<span>${esc(i[3])}</span>`:''}</button>`).join('')}</div>`}
- case'a':return`<a class="yt" href="${esc(b.t)}" target="_blank" rel="noopener">유튜브 영상 보기</a>`;
+ case'i':{const n=b.im.length,wide=n>1&&b.im.every(i=>i[1]>=1400);return`<div class="ph${wide?' wide':n===4?' many four':n>2?' many':''}">${b.im.map(i=>`<button data-img="${i[0]}" aria-label="사진 크게 보기"><img src="${IMG(i[0])}" width="${i[1]}" height="${i[2]}" loading="lazy" alt="자료 사진">${i[3]?`<span>${esc(i[3])}</span>`:''}</button>`).join('')}</div>`}
+ case'a':return`<a class="yt${/youtu/.test(b.t)?'':' ln'}" href="${esc(b.t)}" target="_blank" rel="noopener">${/youtu/.test(b.t)?'유튜브 영상 보기':/visit-japan/.test(b.t)?'비짓 재팬 웹 열기':/carry-on/.test(b.t)?'대한항공 휴대 수하물 안내 열기':/baggage/.test(b.t)?'대한항공 위탁 수하물 안내 열기':'누리집 열기'}</a>`;
+ case'kv':return`<dl class="kv">${b.r.map(([n,v])=>`<dt>${n}</dt><dd>${/^http/.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v.replace(/^https?:\/\/(www\.)?|\/$/g,''))}</a>`:/^0\d+-\d+-\d+$/.test(v)?`<a href="tel:${v[1]==='5'?v.replace(/-/g,''):'+81'+v.slice(1).replace(/-/g,'')}">${v}</a>`:esc(v)}</dd>`).join('')}</dl>`;
  case's':return`<h3 class="sub">${esc(b.t)}</h3>`;
  case'b':return`<div class="box">${blocks(b.b)}</div>`;
  case't':return`<ol class="chron">${b.r.map(([n,y,p])=>`<li><b>${esc(n)}</b>${y?`<i>${esc(y)}</i>`:''}${p.map(q=>`<p class="tx">${rich(q)}</p>`).join('')}</li>`).join('')}</ol>`;
@@ -192,18 +195,17 @@ function blocks(bs){return bs.map(b=>{switch(b.k){
 function part(r){const c=TEXT[r[0]];let bs,whole=false;
   if(Array.isArray(r[1])){bs=r[1].map(i=>c.b[i]);if(r[2])bs=[{k:'b',b:bs[0].b.slice(...r[2])}]}else{bs=c.b.slice(r[1],r[2]);whole=r[1]===0&&r[2]===c.b.length}
   return{c,whole,h:blocks(bs)}}
-const head=c=>c.n?`${c.n}`:'일정 안내';
+const from=c=>c.id==='guide'?'일정 안내 글에서':c.id==='plan'?'답사를 기획하며에서':c.v?'':'답사 안내 자료에서';
 const link=id=>{const c=TEXT[id];return`<button data-go="#${id}">${esc(c.t)}<small>${esc(c.n||'자료집 앞부분')}</small></button>`};
-const BY='<p class="by">글 김태빈, 「2027 일본열도 항일답사 자료집」 1권</p>';
+const by=cs=>{const v=[1,2].filter(n=>cs.some(c=>c.v===n)).map(n=>n+'권');return v.length?`<p class="by">글 김태빈, 「2027 일본열도 항일답사 자료집」 ${v.join(', ')}</p>`:'<p class="by">「일본 열도 항일 답사 안내 자료」에 실린 내용이에요.</p>'};
 function placePage(k,j){const s=dayOf(k).s[j];let h=s.h?`<div class="hero"><img src="${IMG(s.h)}" alt=""></div>`:`<div class="noimg">${svgIcon(s.i)}</div>`;
   h+=`<p class="when">1월 ${k}일 ${s.tm}</p><h2>${esc(s.n)}</h2>${s.x?`<p class="note">${esc(s.x)}</p>`:''}`;
-  if(s.r){let last='';for(const r of s.r){const p=part(r),g=r[0]==='guide'||r[0]==='plan';if(!(g&&last===r[0]))h+=`<section class="src">${g?`<p>${r[0]==='guide'?'일정 안내 글에서':'답사를 기획하며에서'}</p>`:`<p>${head(p.c)}${p.whole?'':' 가운데 이곳 이야기'}</p><h3>${esc(p.c.t)}</h3>`}</section>`;h+=p.h;last=r[0]}}
-  if(s.b2)h+=`<p class="b2">이곳 이야기는 자료집 2권의 「${esc(s.b2).split(', ').join('」, 「')}」에 이어져요.</p>`;
-  const more=[...new Set([...(s.a||[])])].filter(id=>!(s.r||[]).some(r=>r[0]===id&&r[1]===0&&r[2]===TEXT[id].b.length));
+  let last='';for(const r of s.r){const p=part(r),g=from(p.c);if(last!==r[0])h+=`<section class="src">${g?`<p>${g}</p>`:`<p>${p.c.n}${p.whole?'':' 가운데 이곳 이야기'}</p><h3>${esc(p.c.t)}</h3>`}</section>`;h+=p.h;last=r[0]}
+  const more=[...new Set(s.a||[])].filter(id=>!s.r.some(r=>r[0]===id&&r[1]===0&&r[2]===TEXT[id].b.length));
   if(more.length)h+=`<h3 class="sec">같이 읽기</h3><div class="links">${more.map(link).join('')}</div>`;
-  if(s.r)h+=BY;return h}
-const textPage=id=>{const c=TEXT[id];return`<div class="noimg"></div><p class="when">${esc(c.n||'자료집 앞부분')}</p><h2>${esc(c.t)}</h2><p class="hint">사진을 누르면 크게 볼 수 있어요.</p><section class="src" style="margin-top:14px"></section>${blocks(c.b)}${BY}`};
-const allPage=()=>`<div class="noimg">${svgIcon('poem')}</div><h2>자료집 글 모두 보기</h2><p class="note" style="margin-bottom:18px">1권에 실린 글이에요.</p><div class="links">${Object.keys(TEXT).map(link).join('')}</div>`;
+  return h+by(s.r.map(r=>TEXT[r[0]]))}
+const textPage=id=>{const c=TEXT[id];return`<div class="noimg"></div><p class="when">${esc(c.n||'자료집 앞부분')}</p><h2>${esc(c.t)}</h2>${id==='guide'?'<p class="note">처음 계획을 적은 글이라 지금 일정과 다른 곳이 있어요. 날짜를 누르면 나오는 일정이 최신이에요.</p>':''}<p class="hint">사진을 누르면 크게 볼 수 있어요.</p><section class="src" style="margin-top:14px"></section>${blocks(c.b)}${by([c])}`};
+const allPage=()=>{const g=(t,f)=>`<h3 class="sec">${t}</h3><div class="links">${Object.values(TEXT).filter(f).map(c=>link(c.id)).join('')}</div>`;return`<div class="noimg">${svgIcon('poem')}</div><h2>자료집 글 모두 보기</h2>${g('1권',c=>c.v===1)}${g('2권',c=>c.v===2&&c.n!=='별책')}${g('2권 별책',c=>c.n==='별책')}`};
 async function openReader(id){const was=!reader.hidden;reader.hidden=false;bar.hidden=false;document.documentElement.style.overflow='hidden';if(!was){reader.classList.remove('in');void reader.offsetWidth;reader.classList.add('in')}
   if(!TEXT)art.innerHTML='<div class="noimg"></div><p class="note">글을 불러오고 있어요…</p>';reader.scrollTop=0;
   try{await load()}catch{if(at!==id)return;art.innerHTML='<div class="noimg"></div><h2>글을 불러오지 못했어요</h2><p class="note">인터넷 연결을 확인하고 다시 눌러 주세요.</p><p style="margin-top:18px"><button class="big" id="again">다시 불러오기</button></p>';$('#again').onclick=()=>openReader(id);return}
@@ -227,7 +229,7 @@ $('#fsbtn2').onclick=()=>{const top=reader.scrollTop/Math.max(1,reader.scrollHei
 
 /* ───── 화면 옮기기 ───── */
 let at=null,base='',trail=[];
-const known=h=>h==='home'||/^d(\d+)$/.test(h)&&dayOf(+h.slice(1))||(()=>{const m=/^p(\d+)-(\d+)$/.exec(h);const s=m&&dayOf(+m[1])?.s[+m[2]];return s&&(s.r||s.b2)})()||/^(plan|guide|all|c([1-9]|1\d|2[0-5]))$/.test(h);
+const known=h=>h==='home'||/^d(\d+)$/.test(h)&&dayOf(+h.slice(1))||(()=>{const m=/^p(\d+)-(\d+)$/.exec(h);const s=m&&dayOf(+m[1])?.s[+m[2]];return s&&s.r})()||/^(plan|guide|all|hotel|air|x[1-5]|c([1-9]|[12]\d|3[0-7]))$/.test(h);
 function go(h){const t=h.slice(1);if(location.hash.slice(1)===t)render(t);else location.hash=t}
 function render(h){if(!known(h))h='home';if(at&&!reader.hidden)spot[at]=reader.scrollTop;const main=h==='home'||h[0]==='d';
   if(main){const k=h==='home'?0:+h.slice(1),same=base===h;at=h;const was=!reader.hidden;closeReader();trail=[h];
@@ -251,7 +253,7 @@ const burst=(f,n)=>calm.matches?'':[...Array(n)].map((_,i)=>{const a=Math.PI*2*i
 function bye(k){hello.hidden=true;hello.innerHTML='';document.documentElement.style.overflow='';store.set('mj-hi',sim?store.get('mj-hi',0):k);if(location.hash==='#d'+k||at==='d'+k){base='';render('d'+k)}else go('#d'+k)}
 function greet(k){const h=HI[k],d=dayOf(k);hello.hidden=false;document.documentElement.style.overflow='hidden';hello.style.background=k===12?'linear-gradient(#7fcdea,#d8f3fa 70%,#fff)':`linear-gradient(${h.sky},#fff 78%)`;
   if(k!==12){hello.innerHTML=`${rain(h.f,20)}<div class="hc"><div class="hp">${svgIcon(h.i)}</div><p class="h1">좋은 아침이에요!</p><h2>여행 ${k-11}일째예요</h2><p class="h3 l">${h.t}</p><button class="big" id="hgo">오늘 일정 보기</button></div>`;$('#hgo').onclick=()=>bye(k);hello.focus({preventScroll:true});return}
-  hello.innerHTML=`<div class="cl c1">${CLOUD}</div><div class="cl c2">${CLOUD}</div><div class="cl c3">${CLOUD}</div><div class="hc" id="hc"><h2>드디어<br>떠나는 날이에요!</h2><button class="bp" id="bp" aria-label="탑승권 뜯고 출발하기"><span class="bm"><span class="bh">탑승권</span><span class="bl"><b>인천</b>${svgIcon('plane')}<b>나가사키</b></span><span class="bi"><span>모임<b>05:30</b></span><span>날짜<b>1월 12일</b></span><span>출발<b>08:00</b></span></span></span><span class="bs"><span class="bh">KE2191</span><span class="bar v"></span></span></button><p class="h3" id="tip">탑승권을 눌러서 뜯어 보세요</p></div>`;
+  hello.innerHTML=`<div class="cl c1">${CLOUD}</div><div class="cl c2">${CLOUD}</div><div class="cl c3">${CLOUD}</div><div class="hc" id="hc"><h2>드디어<br>떠나는 날이에요!</h2><button class="bp" id="bp" aria-label="탑승권 뜯고 출발하기"><span class="bm"><span class="bh">탑승권</span><span class="bl"><b>인천</b>${svgIcon('plane')}<b>나가사키</b></span><span class="bi"><span>모임<b>05:50</b></span><span>날짜<b>1월 12일</b></span><span>출발<b>08:00</b></span></span></span><span class="bs"><span class="bh">KE2191</span><span class="bar v"></span></span></button><p class="h3" id="tip">탑승권을 눌러서 뜯어 보세요</p></div>`;
   $('#bp').onclick=()=>{const c=$('#hc');if(c.classList.contains('go'))return;c.classList.add('go');$('#tip').textContent='';hello.insertAdjacentHTML('beforeend',`<div class="fly">${svgIcon('plane')}</div>${burst(HI[12].f,46)}`);
     setTimeout(()=>{c.className='hc in';c.innerHTML=`<div class="hp">${svgIcon('bag')}</div><h2>잘 다녀오세요!</h2><p class="h3">열하루 여행, 지금 출발해요</p><button class="big" id="hgo">첫날 일정 보기</button>`;hello.insertAdjacentHTML('afterbegin',rain(HI[12].f,26));$('#hgo').onclick=()=>bye(12)},calm.matches?0:2300)};hello.focus({preventScroll:true})}
 function chooser(){hello.hidden=false;document.documentElement.style.overflow='hidden';hello.style.background='#fff';hello.innerHTML=`<div class="hc"><h2>그날 화면 미리 보기</h2><div class="ch">${TRIP.map(d=>`<button class="pill" data-t="${d.d}">${d.d}일 ${esc(d.c)}</button>`).join('')}</div><button class="big" id="hx">닫기</button></div>`;

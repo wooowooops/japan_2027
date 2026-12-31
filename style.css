@@ -146,18 +146,24 @@ li.calm .ico{border-color:#b9c7d4}
 .ph{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:16px 0 18px;align-items:start}
 .ph.wide{grid-auto-flow:row}
 .ph.many{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+.ph.four{grid-template-columns:1fr 1fr}
 .ph button{display:block;width:100%}
 .ph img{width:100%;border-radius:12px;background:#eef5f8}
 .ph span{display:block;text-align:center;font-weight:600;color:var(--sub);font-size:1rem}
 .yt{display:flex;align-items:center;justify-content:center;gap:.5em;min-height:56px;border-radius:18px;border:2px solid #d9232e;color:#c01722;font-weight:800;font-size:1.12rem;text-decoration:none;margin:14px 0 6px}
 .yt::before{content:"";border:solid transparent;border-width:.42em 0 .42em .7em;border-left-color:currentColor}
+.yt.ln{border-color:#2f73b8;color:#24609c}
+.yt.ln::before{display:none}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:14px 0 18px;font-size:1.1rem;line-height:1.6}
+.kv dt{font-weight:800;color:var(--sub);white-space:nowrap}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.kv a{color:#24609c;font-weight:700;display:inline-block;padding:4px 0;margin:-4px 0}
 .chron{list-style:none;margin:20px 0;padding:0}
 .chron li{border-left:4px dotted #a5dfec;padding:0 0 18px 18px;position:relative}
 .chron li::before{content:"";position:absolute;left:-10px;top:8px;width:12px;height:12px;border-radius:50%;background:#fff;border:4px solid #4a9fb8}
 .chron b{font-size:1.18rem}.chron i{font-style:normal;color:var(--pink);font-weight:700;margin-left:.4em}
 .chron .tx{font-size:1.1rem;line-height:1.65;margin:0}
 .hint{color:var(--sub);font-weight:600;font-size:1rem;margin-top:14px}
-.b2{margin-top:22px;border:2px dashed #bfe3ed;border-radius:18px;padding:13px 16px;font-weight:600;color:var(--sub)}
 .by{margin-top:36px;color:var(--sub);font-size:1rem}
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:2px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
 #bar>div{display:grid;grid-template-columns:1fr auto;gap:10px;max-width:680px;margin:auto}
