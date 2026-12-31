@@ -143,6 +143,8 @@ $('#replay').onclick=()=>{layout(cur);run(cur===0?8200:3600)};
 let rs;const ro=new ResizeObserver(()=>{const w=map.clientWidth,h=map.clientHeight;if(!cam||(Math.abs(w-W)<2&&Math.abs(h-H)<2))return;clearTimeout(rs);rs=setTimeout(()=>visit(cur,true),160)});ro.observe(map);
 const fontJob=Promise.race([document.fonts?.load?document.fonts.load('16px Jua','나가사키이마리교토도쿄센다이'):0,new Promise(r=>setTimeout(r,2500))]).catch(()=>{});let fontOK=false;fontJob.then(()=>fontOK=true);
 
+/* 담당 가이드 연락처: 자동 수집기가 긁어 가지 못하게 풀어 쓰지 않고 둔다 */
+const GD=new TextDecoder().decode(Uint8Array.from(atob('7Iug64+Z7IiZfDAxMC04ODcwLTYwNjk='),c=>c.charCodeAt(0))).split('|'),GT='tel:+82'+GD[1].slice(1).replace(/-/g,'');
 /* ───── 날짜 줄과 하루 일정 ───── */
 const daysBox=$('#days>div'),panel=$('#panel');let stamps=store.get('mj-stamps',{});
 let sim=0; // 미리 보기로 보는 날짜(12~22), 0이면 진짜 오늘
@@ -160,6 +162,7 @@ const firstPhoto=d=>d.h?d.h:d.d===15?'p125-1':(d.s.find(s=>s.h&&!['p10-0'].inclu
 function drawHome(){panel.innerHTML=`<button class="ticket" data-go="#d12"><header><span>가는 비행기</span><span>1월 12일 화요일</span></header><div class="leg"><div><b>인천</b><span>08:00</span></div>${svgIcon('plane')}<div><b>나가사키</b><span>09:30</span></div></div><div class="tear"><span>대한항공 KE2191<br>05:50까지 인천공항 제2터미널 3층 H카운터로 모여요</span><span class="bar"></span></div></button>
 <button class="ticket back" data-go="#d22"><header><span>오는 비행기</span><span>1월 22일 금요일</span></header><div class="leg"><div><b>센다이</b><span>12:45</span></div>${svgIcon('plane')}<div><b>인천</b><span>15:15</span></div></div><div class="tear"><span>대한항공 KE2196</span><span class="bar"></span></div></button>
 <h2 class="sec">열하루 여행길</h2><ul class="road">${TRIP.map(d=>{const h=firstPhoto(d);return`<li><button data-go="#d${d.d}">${h?`<img src="${IMG(h)}" alt="" loading="lazy">`:`<span class="no">${svgIcon(d.d===22?'home':'bus')}</span>`}<span><small>1월 ${d.d}일 ${WD[d.w]}</small><b>${esc(d.t)}</b></span></button></li>`}).join('')}</ul>
+<h2 class="sec">담당 가이드</h2><div class="links"><a href="${GT}">${GD[0]}<small>${GD[1]} · 누르면 전화가 걸려요</small></a></div>
 <h2 class="sec">여행 전에 챙겨요</h2><div class="links"><button data-go="#x5">답사 준비<small>비짓 재팬 웹, 데이터, 날씨와 옷차림, 환전, 짐</small></button><button data-go="#hotel">호텔과 크루즈 정보<small>주소, 전화번호, 사진</small></button><button data-go="#x3">일본 화폐<small>지폐와 동전 알아보기</small></button></div>
 <h2 class="sec">읽을거리</h2><div class="links"><button data-go="#plan">일본 열도 항일 답사를 기획하며<small>이 여행을 만든 이야기</small></button><button data-go="#guide">일정 안내 글<small>처음 계획을 적은 글이라 지금 일정과 다른 곳이 있어요</small></button><button data-go="#all">자료집 글 모두 보기<small>1권과 2권</small></button></div>`;wire(panel)}
 function drawDay(k){const d=dayOf(k),n=k-11,nx=dayOf(k+1);const seen=pinsOf(k);
@@ -182,11 +185,12 @@ const wire=r=>r.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.data
 
 /* ───── 글 읽는 화면 ───── */
 let TEXT=null,loading=null;
-const load=()=>loading||=fetch('text.json?v=6').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>TEXT=Object.fromEntries(j.map(c=>[c.id,c]))).catch(e=>{loading=null;throw e});
+const load=()=>loading||=fetch('text.json?v=7').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>TEXT=Object.fromEntries(j.map(c=>[c.id,c]))).catch(e=>{loading=null;throw e});
 const art=$('#reader article'),bar=$('#bar');
 function blocks(bs){return bs.map(b=>{switch(b.k){
  case'i':{const n=b.im.length,wide=n>1&&b.im.every(i=>i[1]>=1400);return`<div class="ph${wide?' wide':n===4?' many four':n>2?' many':''}">${b.im.map(i=>`<button data-img="${i[0]}" aria-label="사진 크게 보기"><img src="${IMG(i[0])}" width="${i[1]}" height="${i[2]}" loading="lazy" alt="자료 사진">${i[3]?`<span>${esc(i[3])}</span>`:''}</button>`).join('')}</div>`}
  case'a':return`<a class="yt${/youtu/.test(b.t)?'':' ln'}" href="${esc(b.t)}" target="_blank" rel="noopener">${/youtu/.test(b.t)?'유튜브 영상 보기':/visit-japan/.test(b.t)?'비짓 재팬 웹 열기':/carry-on/.test(b.t)?'대한항공 휴대 수하물 안내 열기':/baggage/.test(b.t)?'대한항공 위탁 수하물 안내 열기':'누리집 열기'}</a>`;
+ case'gd':return`<dl class="kv"><dt>담당 가이드</dt><dd>${GD[0]}</dd><dt>전화</dt><dd><a href="${GT}">${GD[1]}</a></dd></dl>`;
  case'kv':return`<dl class="kv">${b.r.map(([n,v])=>`<dt>${n}</dt><dd>${/^http/.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v.replace(/^https?:\/\/(www\.)?|\/$/g,''))}</a>`:/^0\d+-\d+-\d+$/.test(v)?`<a href="tel:${v[1]==='5'?v.replace(/-/g,''):'+81'+v.slice(1).replace(/-/g,'')}">${v}</a>`:esc(v)}</dd>`).join('')}</dl>`;
  case's':return`<h3 class="sub">${esc(b.t)}</h3>`;
  case'b':return`<div class="box">${blocks(b.b)}</div>`;
