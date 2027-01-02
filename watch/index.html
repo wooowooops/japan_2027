@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>일본열도 항일답사</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="disabled-adaptations" content="watch">
+<meta name="color-scheme" content="dark">
+<style>
+/* 애플워치용 화면. 일정과 글, 사진은 휴대폰 앱의 trip.js, text.json, img 폴더를 그대로 읽는다 */
+html{background:#000;color:#f2f2f4;font:400 16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;font:-apple-system-body;-webkit-text-size-adjust:none}
+*{box-sizing:border-box}
+body{margin:0;padding:4px 5px 60px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:rgba(255,255,255,.18)}
+h1,h2,h3,p,dl,dd,figure,ol{margin:0;padding:0}
+h1{font-size:1.2rem;line-height:1.3;font-weight:700;margin:4px 9px 9px}
+h2{font-size:1.06rem;line-height:1.35;font-weight:700;margin:22px 5px 8px}
+h3{font-size:1rem;line-height:1.4;font-weight:700;margin:16px 5px 6px}
+small{display:block;font-size:.8rem;line-height:1.4;font-weight:400;color:#a3a3ab}
+.row{display:block;background:#1d1d20;border-radius:13px;padding:8px 11px 9px;margin:0 0 5px}
+.row b{display:block;font-weight:600;line-height:1.35}
+.no{background:none;padding:5px 11px 6px}
+.no b{font-weight:400;color:#d0d0d6}
+.on{background:#3a3a40}
+.on small:first-child{color:#ff9f7a;font-weight:600}
+.two{display:flex;gap:5px}.two .row{flex:1;text-align:center}
+.gap{height:12px}
+.t p{margin:0 5px .35em}
+.t p.g{margin-top:1.05em}
+.t p.q{margin:0 5px;padding:0 0 .35em 9px;border-left:2px solid #5b5b63;color:#d3d3da}
+.t p.q.g{margin-top:1.05em}
+.t figure{margin:11px 0 12px}
+.t figcaption{font-size:.78rem;line-height:1.4;color:#a3a3ab;margin:4px 5px 0}
+img{display:block;width:100%;height:auto;border-radius:10px;background:#1d1d20}
+.x,.t p.x{font-size:.88rem;line-height:1.45;color:#a3a3ab;margin:0 9px 8px}
+.box{border:1px solid #3c3c42;border-radius:12px;padding:9px 3px 6px;margin:13px 0}
+.kv{margin:8px 5px 12px;font-size:.94rem}.kv dt{font-size:.8rem;color:#a3a3ab;margin-top:7px}
+.kv a,.ln{color:#8ec5ff}
+ol{list-style:none}li{margin:0 5px 13px}li b{display:block;font-weight:700}li i{font-style:normal;color:#ff9f7a;font-size:.88rem}.t li p{margin:0}
+.by{font-size:.78rem;line-height:1.45;color:#8e8e96;margin:20px 5px 14px}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script src="../trip.js"></script>
+<script>
+(function(){
+var M=document.getElementById('m'),T=window.TRIP||[],TEXT=null,job=null,at='',pos={},KEY='japan-watch-pos',timer=0;
+try{pos=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+Object.keys(pos).forEach(function(k){if(!/^(\d+-\d+|[a-z]\w*)$/.test(k)||k==='list'||k==='all')delete pos[k]}); // 글은 읽던 자리부터, 목록은 처음부터
+try{history.scrollRestoration='manual'}catch(e){}
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var rich=function(s){return esc(s).replace(/\x02/g,'<b>').replace(/\x03/g,'</b>')};
+var day=function(n){return T.filter(function(d){return d.d===n})[0]};
+// 여행 중이면 오늘 날짜(12~22), 아니면 0
+var today=function(){var t=new Date(),n=12+Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(2027,0,12))/864e5);return n>=12&&n<=22?n:0};
+var mins=function(t){return/^\d\d:\d\d$/.test(t)?+t.slice(0,2)*60+ +t.slice(3):null};
+// 담당 가이드 연락처. 자동 수집기가 긁어 가지 못하게 휴대폰 앱과 같은 방식으로 둔다
+var GD=new TextDecoder().decode(Uint8Array.from(atob('7Iug64+Z7IiZfDAxMC04ODcwLTYwNjk='),function(c){return c.charCodeAt(0)})).split('|');
+var tel=function(v){return v.charAt(1)==='5'?v.replace(/-/g,''):'+81'+v.slice(1).replace(/-/g,'')};
+var img=function(n,w,h){return'<img src="../img/'+n+'.webp"'+(w?' width="'+w+'" height="'+h+'"':'')+' loading="lazy" alt="" onerror="this.remove()">'};
+
+/* 자료집 글 */
+function blocks(bs){return bs.map(function(b){switch(b.k){
+  case'i':return b.im.map(function(i){return'<figure>'+img(i[0],i[1],i[2])+(i[3]?'<figcaption>'+esc(i[3])+'</figcaption>':'')+'</figure>'}).join('');
+  case'a':return/youtu/.test(b.t)?'<p class="x">유튜브 영상은 휴대폰 앱에서 재생</p>':'<p><a class="ln" href="'+esc(b.t)+'">'+esc(b.t.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])+'</a></p>';
+  case'gd':return'<dl class="kv"><dt>담당 가이드</dt><dd>'+GD[0]+'</dd><dt>전화</dt><dd><a href="tel:+82'+GD[1].slice(1).replace(/-/g,'')+'">'+GD[1]+'</a></dd></dl>';
+  case'kv':return'<dl class="kv">'+b.r.map(function(r){var v=r[1];return'<dt>'+esc(r[0])+'</dt><dd>'+(/^http/.test(v)?'<a href="'+esc(v)+'">'+esc(v.replace(/^https?:\/\/(www\.)?|\/$/g,''))+'</a>':/^0\d+-\d+-\d+$/.test(v)?'<a href="tel:'+tel(v)+'">'+v+'</a>':esc(v))+'</dd>'}).join('')+'</dl>';
+  case's':return'<h3>'+esc(b.t)+'</h3>';
+  case'b':return'<div class="box">'+blocks(b.b)+'</div>';
+  case't':return'<ol>'+b.r.map(function(r){return'<li><b>'+esc(r[0])+'</b>'+(r[1]?'<i>'+esc(r[1])+'</i>':'')+r[2].map(function(q){return'<p>'+rich(q)+'</p>'}).join('')+'</li>'}).join('')+'</ol>';
+  default:return'<p class="'+(b.k==='p'?'':b.k==='h'?'q':b.k)+(b.g?' g':'')+'">'+rich(b.t)+'</p>'}}).join('')}
+function part(r){var c=TEXT[r[0]],bs;if(Array.isArray(r[1])){bs=r[1].map(function(i){return c.b[i]});if(r[2])bs=[{k:'b',b:bs[0].b.slice(r[2][0],r[2][1])}]}else bs=c.b.slice(r[1],r[2]);return blocks(bs)}
+var by=function(cs){var v=[1,2].filter(function(n){return cs.some(function(c){return c.v===n})});return'<p class="by">'+(v.length?'글 김태빈, 「2027 일본열도 항일답사 자료집」 '+v.map(function(n){return n+'권'}).join(', '):'「일본 열도 항일 답사 안내 자료」')+'</p>'};
+var row=function(h,a,b,c,k){return(h?'<a href="#'+h+'" ':'<div ')+'class="row'+(k?' '+k:'')+'">'+(a?'<small>'+esc(a)+'</small>':'')+'<b>'+esc(b)+'</b>'+(c?'<small>'+esc(c)+'</small>':'')+(h?'</a>':'</div>')};
+
+/* 화면 */
+function days(){return'<h1>일본열도 항일답사</h1>'+T.map(function(d){return row(d.d,'1월 '+d.d+'일 '+d.w,d.c)}).join('')+'<div class="gap"></div>'+row('all','','자료집 글')}
+function nowBox(d){var t=new Date(),m=t.getHours()*60+t.getMinutes(),c=-1,n=-1;
+  d.s.forEach(function(s,j){var v=mins(s.tm);if(v===null)return;if(v<=m)c=j;else if(n<0)n=j});
+  var one=function(l,j){var s=d.s[j];return row(s.r?d.d+'-'+j:'',l+' '+s.tm,s.n,l==='다음'?s.x:'','on')};
+  return(c>=0?one('지금',c):'')+(n>=0?one('다음',n):'')}
+function dayView(d){var p=day(d.d-1),q=day(d.d+1);
+  return'<h1><small>1월 '+d.d+'일 '+d.w+'</small>'+esc(d.c)+'</h1>'+(today()===d.d?'<div id="now">'+nowBox(d)+'</div><div class="gap"></div>':'')
+  +d.s.map(function(s,j){return row(s.r?d.d+'-'+j:'',s.tm,s.n,s.x,s.r?'':'no')}).join('')
+  +'<div class="gap"></div><div class="two">'+(p?row(p.d,'','‹ '+p.d+'일'):'')+(q?row(q.d,'',q.d+'일 ›'):'')+'</div>'+row('list','','날짜 목록')}
+function stopView(d,j){var s=d.s[j],h='<h1><small>1월 '+d.d+'일 '+s.tm+'</small>'+esc(s.n)+'</h1>'+(s.x?'<p class="x">'+esc(s.x)+'</p>':'')+(s.h?'<figure>'+img(s.h)+'</figure>':''),last='';
+  s.r.forEach(function(r){var c=TEXT[r[0]];if(last!==r[0]&&/^[cx]\d/.test(r[0]))h+='<h2><small>'+esc(c.n)+'</small>'+esc(c.t)+'</h2>';else if(last&&last!==r[0])h+='<div class="gap"></div>';h+=part(r);last=r[0]});
+  h+=by(s.r.map(function(r){return TEXT[r[0]]}));
+  var more=(s.a||[]).filter(function(id){return!s.r.some(function(r){return r[0]===id&&r[1]===0&&r[2]===TEXT[id].b.length})});
+  if(more.length)h+='<h3>같이 읽기</h3>'+more.map(function(id){return row(id,TEXT[id].n,TEXT[id].t)}).join('')+'<div class="gap"></div>';
+  var n=-1;d.s.forEach(function(q,i){if(i>j&&n<0&&q.r)n=i});
+  return h+(n>=0?row(d.d+'-'+n,'다음 '+d.s[n].tm,d.s[n].n):'')+row(d.d,'',d.d+'일 일정')}
+function textView(c){return'<h1><small>'+esc(c.n||'자료집 앞부분')+'</small>'+esc(c.t)+'</h1>'+blocks(c.b)+by([c])+row('all','','자료집 글')}
+function allView(){var g=function(t,f){return'<h3>'+t+'</h3>'+Object.keys(TEXT).filter(function(k){return f(TEXT[k])}).map(function(k){return row(k,TEXT[k].n,TEXT[k].t)}).join('')};
+  return'<h1>자료집 글</h1>'+g('안내 자료',function(c){return!c.v})+g('1권',function(c){return c.v===1})+g('2권',function(c){return c.v===2})+'<div class="gap"></div>'+row('list','','날짜 목록')}
+
+function load(){return job||(job=fetch('../text.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var o={};j.forEach(function(c){o[c.id]=c});TEXT=o}).catch(function(e){job=null;throw e}))}
+function paint(h,html,text){M.className=text?'t':'';M.innerHTML=html;scrollTo(0,pos[h]||0)}
+function render(){var h=location.hash.slice(1),k=today(),m=/^(\d+)-(\d+)$/.exec(h),d=day(m?+m[1]:+h||0);
+  if(!h)h=k?String(k):'list',d=day(k);
+  at=h;
+  if(d&&!m)return paint(h,dayView(d));
+  if(h!=='all'&&!(m&&d&&d.s[+m[2]]&&d.s[+m[2]].r)&&!/^(plan|guide|hotel|air|[cx]\d+)$/.test(h)){at='list';return paint('list',days())}
+  var go=function(){if(at!==h)return;if(m)paint(h,stopView(d,+m[2]),1);else if(h==='all')paint(h,allView());else if(TEXT[h])paint(h,textView(TEXT[h]),1);else{at='list';paint('list',days())}};
+  if(TEXT)return go();
+  paint('','<h1>불러오는 중</h1>');
+  load().then(go,function(){if(at!==h)return;M.innerHTML='<h1>글을 불러오지 못했어요</h1><p class="x">인터넷 연결을 확인해 주세요.</p><a class="row" id="re" href="#'+h+'"><b>다시 불러오기</b></a>'+(d?row(d.d,'',d.d+'일 일정'):'');document.getElementById('re').onclick=function(e){e.preventDefault();render()}})}
+
+addEventListener('hashchange',render);
+addEventListener('scroll',function(){pos[at]=Math.round(scrollY);clearTimeout(timer);timer=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(pos))}catch(e){}},400)},{passive:true});
+var last=today(),tick=function(){if(document.hidden)return;var k=today(),b=document.getElementById('now');if(k!==last){last=k;if(k){location.hash='#'+k;return}}if(b&&k)b.innerHTML=nowBox(day(k))};
+setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
+render();load().catch(function(){});
+})();
+</script>
+</body>
+</html>
